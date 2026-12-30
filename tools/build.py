@@ -16,14 +16,17 @@ ROWS = [  # name, link, words, file type
 def rows(k, w):
     return '\n'.join(f'<a href="{u}" target="_blank" style="display:block;text-decoration:none;"><img src="img/{k}-{n}-{VER[k]}.{t}" width="{w}" alt="{a}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#003D6F;text-align:center;"></a>' for n, u, a, t in ROWS)
 HIDE = 'display:none;max-height:0;overflow:hidden;mso-hide:all;'
-# Disclaimer + policy links: the same words, pictures and look as Edition 01 and 02
-LEGAL = 'You&rsquo;re getting this because you signed up for The TRVLER.co Magazine. Travel plans change, so always double-check with official sources before you go.'
+# Disclaimer + policy links: word for word the welcome email's (Sir, 30 Dec). Phone = picture from tools/legal.mjs
+ABOUT = 'The {} Magazine is a newly launched, independent Canadian travel-media publication aspiring to inspire travellers to discover extraordinary destinations, experience different cultures and see more of the world through original stories, videos and travel ideas.'
+WHY = 'You&rsquo;re receiving this email because you subscribed to The Trvler.co Magazine or requested updates from {}. Travel information may change, so please confirm important details with the relevant official provider before making plans.'
+LEGAL = (ABOUT + ' ' + WHY).replace('{}', 'Trvler.co')
+SITE = f'<a href="{HOME}" target="_blank" style="color:#6B7280!important;text-decoration:underline!important;font-style:normal!important;">Trvler.co</a>'
 LINKS = (('privacy', 96, 'Privacy Policy', '/privacy-policy'), ('terms', 90, 'Terms of Use', '/terms-and-conditions'), ('contact', 76, 'Contact Us', '/contact'))
 ALT = 'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#003D6F;'
 F = 'font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;text-align:center;'
-legal_m = (f'<div style="padding:22px 8px 24px;"><img src="img/m-legal-v1.png" width="400" alt="{LEGAL}" style="display:block;width:100%;max-width:400px;height:auto;border:0;margin:0 auto 8px;{ALT}"><div style="font-size:0;line-height:0;text-align:center;">'
+legal_m = (f'<div style="padding:22px 8px 24px;"><a href="{HOME}" target="_blank" style="display:block;text-decoration:none;"><img src="img/m-legal-v2.png" width="400" alt="{LEGAL}" style="display:block;width:100%;max-width:400px;height:auto;border:0;margin:0 auto 8px;{ALT}"></a><div style="font-size:0;line-height:0;text-align:center;">'
     + ''.join(f'<a href="https://trvler.co{p}{U}" target="_blank" style="display:inline-block;padding:0 6px;text-decoration:none;"><img src="img/m-link-{k}-v1.png" width="{w}" alt="{t}" style="display:block;width:{w}px;height:auto;border:0;{ALT}"></a>' for k, w, t, p in LINKS) + '</div></div>')
-legal_d = (f'<div style="max-width:620px;margin:0 auto;padding:26px 8px 28px;"><div style="margin:0;{F}color:#6B7280;">{LEGAL}</div><div style="margin:0;padding:12px 0 0;{F}">'
+legal_d = (f'<div style="max-width:620px;margin:0 auto;padding:26px 8px 28px;"><div style="margin:0;{F}color:#6B7280;">{ABOUT.replace("{}", SITE)}</div><div style="margin:0;padding:14px 0 0;{F}color:#6B7280;">{WHY.replace("{}", SITE)}</div><div style="margin:0;padding:16px 0 0;{F}">'
     + '&nbsp;&nbsp;&bull;&nbsp; '.join(f'<a href="https://trvler.co{p}{U}" target="_blank" style="color:#003D6F!important;text-decoration:underline!important;font-style:normal!important;">{t.replace(" ", "&nbsp;")}</a>' for k, w, t, p in LINKS) + '</div></div>')
 (root / 'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="en">

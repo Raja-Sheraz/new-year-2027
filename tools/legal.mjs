@@ -1,0 +1,8 @@
+// Draws the phone disclaimer picture. Run: node tools/legal.mjs. Changed words = new version number here and in build.py.
+import { createRequire } from 'module'; import path from 'path'; import { fileURLToPath } from 'url'
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const b = await createRequire(process.env.QA || '/Users/rsk/RSK/Iplex project/.qa-tools/x.js')('puppeteer-core').launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' })
+const p = await b.newPage(); await p.setViewport({ width: 400, height: 600, deviceScaleFactor: 3 })
+await p.setContent(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=block"><style>*{margin:0}</style><div id="e" style="width:360px;box-sizing:border-box;padding:2px 2px;text-align:center;font:400 15px/23px Roboto;color:#70777f"><p>The <u>Trvler.co</u> Magazine is a newly launched, independent Canadian travel-media publication aspiring to inspire travellers to discover extraordinary destinations, experience different cultures and see more of the world through original stories, videos and travel ideas.</p><p style="margin-top:14px">You’re receiving this email because you subscribed to The Trvler.co Magazine or requested updates from <u>Trvler.co</u>. Travel information may change, so please confirm important details with the relevant official provider before making plans.</p></div>`, { waitUntil: 'networkidle0' })
+if (!await p.evaluate(async () => (await document.fonts.load('15px Roboto')).length)) throw new Error('Roboto did not load');
+await p.evaluate(() => document.fonts.ready); await (await p.$('#e')).screenshot({ path: root + '/img/m-legal-v2.png', omitBackground: true }); await b.close()
