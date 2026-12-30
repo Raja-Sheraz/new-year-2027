@@ -2,7 +2,7 @@
 # The whole post is pictures, so large phone text can never widen it. Every picture carries its words in alt.
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-VER = {'d': 'v2', 'm': 'v1'}  # the same in art.mjs
+VER = {'d': 'v2', 'm': 'v2'}  # the same in art.mjs
 U = '?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=new-year-2027'
 HOME, BLOG = 'https://trvler.co/' + U, 'https://trvler.co/blog/best-places-to-celebrate-new-years-eve' + U
 PREVIEW = 'Discover how 10 incredible destinations around the world welcome the New Year.'

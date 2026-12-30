@@ -4,13 +4,13 @@
 import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; import { fileURLToPath } from 'url'
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), X = 'file://' + encodeURI(root) + '/exports/'
 const puppeteer = createRequire(process.env.QA || '/Users/rsk/RSK/Iplex project/.qa-tools/x.js')('puppeteer-core')
-const VER = { d: 'v2', m: 'v1' } // the same in build.py
+const VER = { d: 'v2', m: 'v2' } // the same in build.py
 const NAVY = '#003D6F', PINK = '#FF2E93', GREY = '#475569', pk = t => `<span style="color:${PINK}">${t}</span>`
 // k = scale of the board against Figma. blank = Figma areas with text, logo or photo: only the confetti is kept
 const D = { w: 670, dpr: 2, src: 'desktop-4x.png', FW: 1280, FH: 1708, cut: 780, photo: [100, 543, 1080, 469], r: 24, logo: [526, 60, 228, 77],
   blank: [[526, 60, 228, 77], [214, 185, 860, 145], [205, 333, 875, 185], [96, 539, 1088, 477], [330, 1055, 625, 150], [190, 1216, 900, 200], [436, 1425, 408, 74], [276, 1515, 735, 80], [500, 1575, 280, 90]] }
 const M = { w: 400, dpr: 3, src: 'mobile-4x.png', FW: 400, FH: 1317, cut: 610, photo: [36, 502, 328, 205], r: 24, logo: [148, 52, 105, 32],
-  blank: [[148, 52, 105, 32], [62, 125, 212, 60], [62, 195, 276, 62], [40, 278, 322, 208], [33, 499, 334, 211], [58, 726, 284, 128], [38, 868, 325, 192], [60, 1078, 280, 60], [36, 1160, 328, 31], [128, 1190, 160, 26], [120, 1216, 160, 72]] }
+  blank: [[148, 52, 105, 32], [62, 125, 212, 60], [62, 195, 276, 62], [40, 278, 322, 208], [33, 499, 334, 211], [58, 726, 284, 128], [38, 868, 325, 192], [60, 1078, 280, 60], [36, 1160, 328, 31], [128, 1190, 160, 26], [120, 1216, 160, 72], [378, 876, 20, 18]] }
 const crop = (c, [x, y, w, h], W, extra = '') => { const s = W / w; return `<div style="width:${W}px;height:${h * s}px;margin:0 auto;background:url(${X}${c.src}) ${-x * s}px ${-y * s}px/${c.FW * s}px auto;${extra}"></div>` }
 const arrow = `<svg viewBox="0 0 24 14" style="height:.42em;margin-left:.3em;vertical-align:.09em" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h21M17 2l5 5-5 5"/></svg>`
 // Figma shows the ! of another font, the brand font's own is much thinner
@@ -26,6 +26,7 @@ const p = (fs, lh, w, t, st = '') => `<div style="font-size:${fs}px;line-height:
 const T = { l: 'Here\'s to another year of discovering the world together.', a: 'As we welcome 2027, we want to thank you for being part of the TRVLER.co community. Every destination has a story, every journey creates a memory, and we\'re excited to share many more with you in the year ahead.',
   f: 'From fireworks lighting up Sydney Harbour to Madrid\'s midnight grape tradition, Dubai\'s spectacular Burj Khalifa celebrations and Rio\'s unforgettable beach parties, the world welcomes the New Year in extraordinary ways.',
   q: 'Where would you love to celebrate?', c: 'Wherever 2027 takes you, we\'re glad to be part of your journey.', s: 'With love,<br>Team TRVLER.co' }
+// phone text is larger than Figma's 15px: Gmail's app keeps 16dp free on both sides, a 360dp phone shows the 400px board at 312dp
 // desktop paragraphs break exactly where the design breaks them (3 lines)
 const br = (t, ...ends) => ends.reduce((s, e) => s.replace(e + ' ', e + '<br>'), t)
 const html = `<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Barlow+Condensed:wght@700&display=block" rel="stylesheet"><style>${css}</style>` +
@@ -38,11 +39,11 @@ const html = `<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@
     close: [150, `${p(14.5, 26, 560, T.c, 'padding-top:10px')}${p(17, 26, 400, T.s, `color:${NAVY};font-weight:700;padding-top:20px`)}`] }) +
   board('m', M, {
     logo: [100, `<div style="padding-top:50px">${crop(M, M.logo, 112)}</div>`],
-    intro: [394, `<div class="h" style="font-size:64px;line-height:68px;padding-top:22px">HAPPY<br>${pk('NEW YEAR' + bang)}</div>${p(18, 26, 320, T.l, `color:${NAVY};font-weight:700;padding-top:18px`)}${p(15.5, 24, 330, T.a, 'padding-top:12px')}`],
+    intro: [410, `<div class="h" style="font-size:64px;line-height:68px;padding-top:22px">HAPPY<br>${pk('NEW YEAR' + bang)}</div>${p(19, 27, 340, T.l, `color:${NAVY};font-weight:700;padding-top:18px`)}${p(17, 26, 360, br(T.a, 'thank', 'TRVLER.co', 'has a', 'memory,', 'many'), 'padding-top:12px')}`],
     photo: [239, `<div style="padding-top:18px">${crop(M, M.photo, 328, 'border-radius:25px')}</div>`],
-    places: [334, `<div class="h" style="font-size:37px;line-height:42px;padding-top:4px">10 PLACES THAT<br>RING IN THE<br>NEW YEAR ${pk('IN STYLE')}</div>${p(15.5, 24, 332, T.f, 'padding-top:14px;text-wrap:wrap')}${p(17.5, 26, 340, T.q, `color:${PINK};font-weight:700;padding-top:18px`)}`],
+    places: [348, `<div class="h" style="font-size:37px;line-height:42px;padding-top:4px">10 PLACES THAT<br>RING IN THE<br>NEW YEAR ${pk('IN STYLE')}</div>${p(17, 26, 370, br(T.f, 'Harbour', 'tradition,', 'Khalifa', 'unforgettable', 'welcomes the'), 'padding-top:14px')}${p(18.5, 27, 360, T.q, `color:${PINK};font-weight:700;padding-top:18px`)}`],
     button: [82, `<div style="padding-top:14px"><span class="btn" style="font-size:25px;line-height:52px;padding:0 26px">FIND YOUR COUNTDOWN${arrow}</span></div>`],
-    close: [176, `${p(16, 25, 300, T.c, 'padding-top:16px')}${p(17, 25, 300, T.s, `color:${NAVY};font-weight:700;padding-top:16px`)}`] })
+    close: [180, `${p(17, 26, 310, T.c, 'padding-top:16px')}${p(18, 26, 300, T.s, `color:${NAVY};font-weight:700;padding-top:16px`)}`] })
 const id = process.argv[2], c = { d: D, m: M }[id]; if (!c) throw 'say d or m'
 fs.writeFileSync(`${root}/exports/art-${id}.html`, html.replace(/<div class="b" id="(\w)"/g, (t, i) => i === id ? t : t.replace('style="', 'style="display:none;')))
 const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--allow-file-access-from-files'] })
