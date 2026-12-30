@@ -2,7 +2,7 @@
 # The whole post is pictures, so large phone text can never widen it. Every picture carries its words in alt.
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-V = 'v1'
+VER = {'d': 'v2', 'm': 'v1'}  # the same in art.mjs
 U = '?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=new-year-2027'
 HOME, BLOG = 'https://trvler.co/' + U, 'https://trvler.co/blog/best-places-to-celebrate-new-years-eve' + U
 PREVIEW = 'Discover how 10 incredible destinations around the world welcome the New Year.'
@@ -14,7 +14,7 @@ ROWS = [  # name, link, words, file type
     ('button', BLOG, 'FIND YOUR COUNTDOWN &rarr;', 'png'),
     ('close', HOME, 'Wherever 2027 takes you, we&rsquo;re glad to be part of your journey. With love, Team TRVLER.co', 'png')]
 def rows(k, w):
-    return '\n'.join(f'<a href="{u}" target="_blank" style="display:block;text-decoration:none;"><img src="img/{k}-{n}-{V}.{t}" width="{w}" alt="{a}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#003D6F;text-align:center;"></a>' for n, u, a, t in ROWS)
+    return '\n'.join(f'<a href="{u}" target="_blank" style="display:block;text-decoration:none;"><img src="img/{k}-{n}-{VER[k]}.{t}" width="{w}" alt="{a}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#003D6F;text-align:center;"></a>' for n, u, a, t in ROWS)
 HIDE = 'display:none;max-height:0;overflow:hidden;mso-hide:all;'
 (root / 'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="en">

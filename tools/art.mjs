@@ -4,7 +4,7 @@
 import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; import { fileURLToPath } from 'url'
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), X = 'file://' + encodeURI(root) + '/exports/'
 const puppeteer = createRequire(process.env.QA || '/Users/rsk/RSK/Iplex project/.qa-tools/x.js')('puppeteer-core')
-export const V = 'v1'
+const VER = { d: 'v2', m: 'v1' } // the same in build.py
 const NAVY = '#003D6F', PINK = '#FF2E93', GREY = '#475569', pk = t => `<span style="color:${PINK}">${t}</span>`
 // k = scale of the board against Figma. blank = Figma areas with text, logo or photo: only the confetti is kept
 const D = { w: 670, dpr: 2, src: 'desktop-4x.png', FW: 1280, FH: 1708, cut: 780, photo: [100, 543, 1080, 469], r: 24, logo: [526, 60, 228, 77],
@@ -26,14 +26,16 @@ const p = (fs, lh, w, t, st = '') => `<div style="font-size:${fs}px;line-height:
 const T = { l: 'Here\'s to another year of discovering the world together.', a: 'As we welcome 2027, we want to thank you for being part of the TRVLER.co community. Every destination has a story, every journey creates a memory, and we\'re excited to share many more with you in the year ahead.',
   f: 'From fireworks lighting up Sydney Harbour to Madrid\'s midnight grape tradition, Dubai\'s spectacular Burj Khalifa celebrations and Rio\'s unforgettable beach parties, the world welcomes the New Year in extraordinary ways.',
   q: 'Where would you love to celebrate?', c: 'Wherever 2027 takes you, we\'re glad to be part of your journey.', s: 'With love,<br>Team TRVLER.co' }
+// desktop paragraphs break exactly where the design breaks them (3 lines)
+const br = (t, ...ends) => ends.reduce((s, e) => s.replace(e + ' ', e + '<br>'), t)
 const html = `<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Barlow+Condensed:wght@700&display=block" rel="stylesheet"><style>${css}</style>` +
   board('d', D, {
     logo: [78, `<div style="padding-top:31px">${crop(D, D.logo, 120)}</div>`],
-    intro: [250, `<div class="h" style="font-size:66px;line-height:80px;padding-top:14px">HAPPY ${pk('NEW YEAR' + bang)}</div>${p(19, 28, 600, T.l, `color:${NAVY};padding-top:6px`)}${p(16, 26, 520, T.a, 'padding-top:12px')}`],
+    intro: [218, `<div class="h" style="font-size:66px;line-height:80px;padding-top:14px">HAPPY ${pk('NEW YEAR' + bang)}</div>${p(18, 27, 600, T.l, `color:${NAVY};padding-top:6px`)}${p(14.5, 24, 600, br(T.a, 'TRVLER.co', 'memory,'), 'padding-top:12px')}`],
     photo: [270, `<div style="padding-top:18px">${crop(D, D.photo, 566, 'border-radius:16px')}</div>`],
-    places: [264, `<div class="h" style="font-size:36px;line-height:42px;padding-top:16px">10 PLACES THAT RING IN<br>THE NEW YEAR ${pk('IN STYLE')}</div>${p(16, 26, 540, T.f, 'padding-top:14px')}${p(19, 28, 500, T.q, `color:${PINK};font-weight:700;padding-top:18px`)}`],
+    places: [232, `<div class="h" style="font-size:36px;line-height:42px;padding-top:16px">10 PLACES THAT RING IN<br>THE NEW YEAR ${pk('IN STYLE')}</div>${p(14.5, 24, 600, br(T.f, 'midnight grape', 'unforgettable'), 'padding-top:14px')}${p(19, 28, 500, T.q, `color:${PINK};font-weight:700;padding-top:18px`)}`],
     button: [66, `<div style="padding-top:6px"><span class="btn" style="font-size:22px;line-height:46px;padding:0 34px">FIND YOUR COUNTDOWN${arrow}</span></div>`],
-    close: [150, `${p(16, 26, 560, T.c, 'padding-top:10px')}${p(17, 26, 400, T.s, `color:${NAVY};font-weight:700;padding-top:20px`)}`] }) +
+    close: [150, `${p(14.5, 26, 560, T.c, 'padding-top:10px')}${p(17, 26, 400, T.s, `color:${NAVY};font-weight:700;padding-top:20px`)}`] }) +
   board('m', M, {
     logo: [100, `<div style="padding-top:50px">${crop(M, M.logo, 112)}</div>`],
     intro: [394, `<div class="h" style="font-size:64px;line-height:68px;padding-top:22px">HAPPY<br>${pk('NEW YEAR' + bang)}</div>${p(18, 26, 320, T.l, `color:${NAVY};font-weight:700;padding-top:18px`)}${p(15.5, 24, 330, T.a, 'padding-top:12px')}`],
@@ -48,7 +50,7 @@ const pg = await b.newPage(); await pg.setViewport({ width: 700, height: 900, de
   await pg.goto(X + `art-${id}.html`, { waitUntil: 'networkidle0' }); await pg.evaluate(() => document.fonts.ready)
   const cut = await pg.evaluate(id => [...document.querySelectorAll(`#${id} .s`)].filter(e => e.scrollHeight > e.offsetHeight).map(e => `${id} ${e.dataset.n}: ${e.scrollHeight} > ${e.offsetHeight}`), id); if (cut.length) console.log('CUT OFF', cut)
   const gaps = await pg.evaluate(id => [...document.querySelectorAll(`#${id} .s`)].map(e => e.dataset.n + ' free ' + (e.getBoundingClientRect().bottom - Math.max(...[...e.querySelectorAll('div,span')].map(x => x.getBoundingClientRect().bottom)))).join(', '), id); console.log(id, gaps)
-  for (const e of await pg.$$(`#${id} .s`)) { const n = await e.evaluate(x => x.dataset.n), jpg = n === 'photo', f = `${root}/img/${id}-${n}-${V}.${jpg ? 'jpg' : 'png'}`
+  for (const e of await pg.$$(`#${id} .s`)) { const n = await e.evaluate(x => x.dataset.n), jpg = n === 'photo', f = `${root}/img/${id}-${n}-${VER[id]}.${jpg ? 'jpg' : 'png'}`
     await e.screenshot({ path: f, type: jpg ? 'jpeg' : 'png', ...(jpg ? { quality: 86 } : {}) }); console.log(path.basename(f), Math.round(fs.statSync(f).size / 1024) + 'KB') }
   await (await pg.$('#' + id)).screenshot({ path: `${root}/exports/board-${id}.png` })
 await b.close()
