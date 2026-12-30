@@ -2,13 +2,13 @@
 # The whole post is pictures, so large phone text can never widen it. Every picture carries its words in alt.
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-VER = {'d': 'v2', 'm': 'v2'}  # the same in art.mjs
+VER = {'d': 'v3', 'm': 'v3'}  # the same in art.mjs
 U = '?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=new-year-2027'
 HOME, BLOG = 'https://trvler.co/' + U, 'https://trvler.co/blog/best-places-to-celebrate-new-years-eve' + U
-PREVIEW = 'Discover how 10 incredible destinations around the world welcome the New Year.'
+PREVIEW = 'May 2027 bring you beautiful journeys, unforgettable memories, new discoveries and countless reasons to explore.'
 ROWS = [  # name, link, words, file type
     ('logo', HOME, 'TRVLER.CO', 'png'),
-    ('intro', BLOG, 'HAPPY NEW YEAR! Here&rsquo;s to another year of discovering the world together. As we welcome 2027, we want to thank you for being part of the TRVLER.co community. Every destination has a story, every journey creates a memory, and we&rsquo;re excited to share many more with you in the year ahead.', 'png'),
+    ('intro', BLOG, 'HAPPY NEW YEAR! We&rsquo;re just getting started, and we&rsquo;re glad you&rsquo;re here. We only just took off, and having you with us from day one means the world. Here&rsquo;s to a year of new places, new stories and fresh starts for both of us.', 'png'),
     ('photo', BLOG, 'New Year fireworks over Sydney Harbour Bridge and the Opera House', 'jpg'),
     ('places', BLOG, '10 places that ring in the New Year in style. From fireworks lighting up Sydney Harbour to Madrid&rsquo;s midnight grape tradition, Dubai&rsquo;s spectacular Burj Khalifa celebrations and Rio&rsquo;s unforgettable beach parties, the world welcomes the New Year in extraordinary ways. Where would you love to celebrate?', 'png'),
     ('button', BLOG, 'FIND YOUR COUNTDOWN &rarr;', 'png'),
@@ -37,7 +37,7 @@ legal_d = (f'<div style="max-width:620px;margin:0 auto;padding:26px 8px 28px;"><
 <meta name="x-apple-disable-message-reformatting">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
-<title>2027 Is Calling. Where Will You Go?</title>
+<title>Happy New Year 2027! Wishing You a Year Full of Adventures ✨</title>
 <style>
   img{{-ms-interpolation-mode:bicubic}}
   /* The phone block is the default. The desktop block shows from 600px. */

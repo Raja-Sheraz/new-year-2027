@@ -2,8 +2,8 @@
 
 Email template for beehiiv. Preview: https://raja-sheraz.github.io/new-year-2027/
 
-- Subject: 2027 Is Calling. Where Will You Go?
-- Preview text: Discover how 10 incredible destinations around the world welcome the New Year.
+- Subject: Happy New Year 2027! Wishing You a Year Full of Adventures ✨
+- Preview text: May 2027 bring you beautiful journeys, unforgettable memories, new discoveries and countless reasons to explore.
 
 | File | What it is |
 |---|---|
